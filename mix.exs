@@ -11,6 +11,7 @@ defmodule Luhn.MixProject do
       elixir: "~> 1.13",
       start_permanent: Mix.env() == :prod,
       deps: deps(),
+      aliases: aliases(),
       description: "Luhn algorithm in Elixir",
       package: package(),
       docs: docs(),
@@ -24,6 +25,23 @@ defmodule Luhn.MixProject do
   def application do
     [
       extra_applications: [:logger]
+    ]
+  end
+
+  def cli do
+    [preferred_envs: [precommit: :test]]
+  end
+
+  # `mix precommit` runs the same checks as CI.
+  defp aliases do
+    [
+      precommit: [
+        "deps.unlock --check-unused",
+        "compile --warnings-as-errors",
+        "format --check-formatted",
+        "credo --strict",
+        "test --warnings-as-errors --cover"
+      ]
     ]
   end
 

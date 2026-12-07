@@ -6,3 +6,4 @@ erl_crash.dump
 /bench/snapshots
 *.beam
 .elixir_ls/
+/cover

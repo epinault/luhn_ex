@@ -27,7 +27,11 @@ mix test test/luhn_test.exs
 mix test test/luhn_test.exs:12      # single test by line
 mix test --warnings-as-errors --cover   # what CI runs; coverage threshold 80%
 
-# Quality (mirror CI; there is NO precommit alias)
+# Quality gate: run before committing (mirrors CI)
+mix precommit
+
+# The same checks one at a time
+mix deps.unlock --check-unused
 mix format --check-formatted
 mix compile --warnings-as-errors
 mix credo --strict
@@ -38,7 +42,7 @@ mix docs                # build ExDoc into doc/
 mix run bench/bench.exs # Benchee benchmark
 ```
 
-Quality gate before committing: `mix format --check-formatted && mix compile --warnings-as-errors && mix credo --strict && mix test --warnings-as-errors --cover` (plus `mix dialyzer` if you touched specs).
+Quality gate before committing: `mix precommit` (plus `mix dialyzer` if you touched specs). It is the only mix alias; keep it in step with CI.
 
 ## Architecture
 
