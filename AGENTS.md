@@ -37,6 +37,7 @@ mix compile --warnings-as-errors
 mix credo --strict
 mix deps.audit                 # known CVEs in dependencies (mix_audit); runs in CI, not in precommit
 mix hex.audit                  # Hex advisories and retired packages; runs in CI, not in precommit
+mix audit                      # alias: deps.audit + hex.audit
 mix dialyzer            # not in CI, but listed in CONTRIBUTING.md
 
 # Other
@@ -44,7 +45,7 @@ mix docs                # build ExDoc into doc/
 mix run bench/bench.exs # Benchee benchmark
 ```
 
-Quality gate before committing: `mix precommit` (plus `mix dialyzer` if you touched specs). It is the only mix alias; keep it in step with CI.
+Quality gate before committing: `mix precommit` (plus `mix dialyzer` if you touched specs). The only other mix alias is `mix audit` (deps.audit + hex.audit); keep both in step with CI.
 
 ## Architecture
 
@@ -125,6 +126,7 @@ end
 - CONTRIBUTING.md says asdf; the repo also has `mise.toml`. Keep both tool-version files in sync when bumping.
 - `.claude/settings.local.json` is a local permission allowlist, not project config.
 - Default branch is `master`, not `main`.
+- Hex dependency cooldown: `mix.exs` sets `hex: [cooldown: "7d"]`, so `mix deps.get` (for unlocked deps) and `mix deps.update` ignore Hex releases published less than 7 days ago (supply-chain hardening). Needs Hex >= 2.6.0 (`mix local.hex`; older Hex silently ignores it, CI runs `mix local.hex --force`). Installs from the existing `mix.lock` are unaffected, and the cooldown is lifted automatically for a locked package with a security advisory. Check it with `mix hex.config cooldown` (prints `"7d"`). Escape hatch for an urgent fix: `HEX_COOLDOWN=0d mix deps.update <pkg>`. It only affects this repo, not downstream users of the package.
 
 ## Code Search
 

@@ -12,6 +12,7 @@ defmodule Luhn.MixProject do
       start_permanent: Mix.env() == :prod,
       deps: deps(),
       aliases: aliases(),
+      hex: hex(),
       description: "Luhn algorithm in Elixir",
       package: package(),
       docs: docs(),
@@ -32,9 +33,18 @@ defmodule Luhn.MixProject do
     [preferred_envs: [precommit: :test]]
   end
 
+  # Supply-chain hardening: Hex >= 2.6.0 ignores releases published less than
+  # 7 days ago when resolving deps. Bypass for urgent fixes:
+  # `HEX_COOLDOWN=0d mix deps.update <pkg>`.
+  defp hex do
+    [cooldown: "7d"]
+  end
+
   # `mix precommit` runs the same checks as CI.
+  # `mix audit` runs the dependency security audits CI runs (mix_audit + Hex).
   defp aliases do
     [
+      audit: ["deps.audit", "hex.audit"],
       precommit: [
         "deps.unlock --check-unused",
         "compile --warnings-as-errors",
