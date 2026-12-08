@@ -85,3 +85,26 @@ jobs:
 
       - name: Check formatting
         run: mix format --check-formatted
+
+  audit:
+    name: Audit dependencies
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Elixir
+        uses: erlef/setup-beam@v1
+        with:
+          elixir-version: "1.20.5"
+          otp-version: "29.1.2"
+
+      - name: Install dependencies
+        run: mix deps.get
+
+      # Fails on dependencies with a known security advisory (mix_audit and Hex)
+      # or that are retired on Hex.
+      - name: Audit dependencies
+        run: mix deps.audit
+
+      - name: Audit Hex packages
+        run: mix hex.audit

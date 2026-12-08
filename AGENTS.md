@@ -35,6 +35,8 @@ mix deps.unlock --check-unused
 mix format --check-formatted
 mix compile --warnings-as-errors
 mix credo --strict
+mix deps.audit                 # known CVEs in dependencies (mix_audit); runs in CI, not in precommit
+mix hex.audit                  # Hex advisories and retired packages; runs in CI, not in precommit
 mix dialyzer            # not in CI, but listed in CONTRIBUTING.md
 
 # Other
