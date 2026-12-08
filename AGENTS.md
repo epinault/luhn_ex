@@ -125,6 +125,7 @@ end
 - CONTRIBUTING.md says asdf; the repo also has `mise.toml`. Keep both tool-version files in sync when bumping.
 - `.claude/settings.local.json` is a local permission allowlist, not project config.
 - Default branch is `master`, not `main`.
+- Hex dependency cooldown: `mix.exs` sets `hex: [cooldown: "7d"]`, so `mix deps.get` (for unlocked deps) and `mix deps.update` ignore Hex releases published less than 7 days ago (supply-chain hardening). Needs Hex >= 2.6.0 (`mix local.hex`; older Hex silently ignores it, CI runs `mix local.hex --force`). Installs from the existing `mix.lock` are unaffected, and the cooldown is lifted automatically for a locked package with a security advisory. Check it with `mix hex.config cooldown` (prints `"7d"`). Escape hatch for an urgent fix: `HEX_COOLDOWN=0d mix deps.update <pkg>`. It only affects this repo, not downstream users of the package.
 
 ## Code Search
 
