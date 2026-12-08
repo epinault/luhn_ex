@@ -37,6 +37,7 @@ mix compile --warnings-as-errors
 mix credo --strict
 mix deps.audit                 # known CVEs in dependencies (mix_audit); runs in CI, not in precommit
 mix hex.audit                  # Hex advisories and retired packages; runs in CI, not in precommit
+mix audit                      # alias: deps.audit + hex.audit
 mix dialyzer            # not in CI, but listed in CONTRIBUTING.md
 
 # Other
@@ -44,7 +45,7 @@ mix docs                # build ExDoc into doc/
 mix run bench/bench.exs # Benchee benchmark
 ```
 
-Quality gate before committing: `mix precommit` (plus `mix dialyzer` if you touched specs). It is the only mix alias; keep it in step with CI.
+Quality gate before committing: `mix precommit` (plus `mix dialyzer` if you touched specs). The only other mix alias is `mix audit` (deps.audit + hex.audit); keep both in step with CI.
 
 ## Architecture
 

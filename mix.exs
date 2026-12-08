@@ -41,8 +41,10 @@ defmodule Luhn.MixProject do
   end
 
   # `mix precommit` runs the same checks as CI.
+  # `mix audit` runs the dependency security audits CI runs (mix_audit + Hex).
   defp aliases do
     [
+      audit: ["deps.audit", "hex.audit"],
       precommit: [
         "deps.unlock --check-unused",
         "compile --warnings-as-errors",
